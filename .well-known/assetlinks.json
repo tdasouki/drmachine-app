@@ -1,8 +1,0 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.drmachine.laserhelp",
-    "sha256_cert_fingerprints": ["7E:DA:6E:AD:C0:EE:1F:AC:60:A6:43:85:EE:30:6D:C5:12:0C:6C:E3:9F:21:41:F4:8E:1F:A0:36:5A:4E:16:4F"]
-  }
-}]

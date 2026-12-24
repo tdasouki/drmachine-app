@@ -1,8 +1,8 @@
 {
- "name": "Dr.Machine Laser Help",
- "short_name": "Dr.Machine",
+ "name": "TEST Dr.Machine Laser Help",
+ "short_name": "TEST Dr.M",
  "description": "Fiber laser cutting and piercing parameters, cut defects, alarms and maintenance by Dr.Machine.",
- "id": "/?app=drmachine-v2",
+ "id": "/?app=drmachine-test",
  "start_url": "/?source=app",
  "scope": "/",
  "display": "standalone",

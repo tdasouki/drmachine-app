@@ -1,13 +1,13 @@
-const C='drm-laser-cut-test22';
-const SHELL=['./','index.html','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png','q-quote.js?v=49-c22','ai-tools.js?v=9-c22','help-v2.js?v=2','dl2.js?v=1','draw.js?v=2','tips.js?v=2','cut.js?v=1-22'];
+const C='drm-laser-cut-test23';
+const SHELL=['./','index.html','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png','q-quote.js?v=49-c23','ai-tools.js?v=9-c23','help-v2.js?v=2','dl2.js?v=1','draw.js?v=2','tips.js?v=2','cut.js?v=1-23'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'reload'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='drm-share'&&k!=='drm-dwg').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const skip=u=>u.includes('script.google')||u.includes('googleusercontent')||u.includes('pdf.worker')||u.includes('drive.google');
 const fresh=(req,u)=>req.mode==='navigate'||(new URL(u).origin===location.origin&&/(\/|\.html|\.json|\.png|\.webmanifest)(\?.*)?$/.test(new URL(u).pathname+new URL(u).search));
 self.addEventListener('fetch',e=>{const req=e.request,u=req.url;
 if(req.method==='POST'&&new URL(u).pathname.endsWith('/share-target')){ // file shared from WhatsApp etc.
-e.respondWith((async()=>{try{const fd=await req.formData();const f=fd.getAll('file').find(x=>x&&x.size);if(f){const c=await caches.open('drm-share');await c.put('shared-file',new Response(f,{headers:{'content-type':f.type||'application/octet-stream','x-name':encodeURIComponent(f.name||'drawing')}}))}}catch(err){}
-return Response.redirect(new URL('./?shared=1#calc',self.registration.scope).href,303)})());return}
+e.respondWith((async()=>{let to='./?shared=1#calc';try{const fd=await req.formData();const pic=f=>/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name||'')||(/^image\//i.test(f.type)&&!/dxf|dwg/i.test(f.type)&&!/\.(dxf|dwg|pdf)$/i.test(f.name||'')),l=fd.getAll('file').filter(x=>x&&x.size),d=l.filter(f=>!pic(f)).slice(0,10),p=l.find(pic),c=await caches.open('drm-share'),keep=(k,f)=>c.put(k,new Response(f,{headers:{'content-type':f.type||'application/octet-stream','x-name':encodeURIComponent(f.name||'drawing'),'x-time':String(Date.now())}}));for(const k of await c.keys())if(/\/shared-/.test(k.url))await c.delete(k);await Promise.all(d.map((f,i)=>keep('shared-cut-'+i,f)));if(p)await keep('shared-file',p);if(d.length)to='./?shared=1#cut'}catch(err){}
+return Response.redirect(new URL(to,self.registration.scope).href,303)})());return}
 if(req.method!=='GET'||skip(u))return;
 if(u.includes('libredwg-web')){ // DWG reader: download once, keep across app updates
 e.respondWith(caches.open('drm-dwg').then(c=>c.match(req).then(h=>h||fetch(req).then(r=>{if(r&&r.ok)c.put(req,r.clone());return r}))));return}

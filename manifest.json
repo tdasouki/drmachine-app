@@ -72,5 +72,21 @@
     }
    ]
   }
- }
+ },
+ "file_handlers": [
+  {
+   "action": "./?open=1",
+   "accept": {
+    "application/dxf": [
+     ".dxf"
+    ],
+    "image/vnd.dwg": [
+     ".dwg"
+    ],
+    "application/pdf": [
+     ".pdf"
+    ]
+   }
+  }
+ ]
 }

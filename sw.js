@@ -1,5 +1,5 @@
-const C='drm-laser-cut-test31d';
-const SHELL=['./','index.html','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png','q-quote.js?v=49-c31d','ai-tools.js?v=9-c31d','help-v2.js?v=2','dl2.js?v=1','draw.js?v=2','tips.js?v=2','cut.js?v=1-31d'];
+const C='drm-laser-cut-test32a';
+const SHELL=['./','index.html','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png','q-quote.js?v=49-c32a','ai-tools.js?v=9-c32a','help-v2.js?v=2','dl2.js?v=1','draw.js?v=2','tips.js?v=2','cut.js?v=1-32a'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'reload'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='drm-share'&&k!=='drm-dwg').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const skip=u=>u.includes('script.google')||u.includes('googleusercontent')||u.includes('pdf.worker')||u.includes('drive.google');
@@ -11,6 +11,7 @@ return Response.redirect(new URL(to,self.registration.scope).href,303)})());retu
 if(req.method!=='GET'||skip(u))return;
 if(u.includes('libredwg-web')){ // DWG reader: download once, keep across app updates
 e.respondWith(caches.open('drm-dwg').then(c=>c.match(req).then(h=>h||fetch(req).then(r=>{if(r&&r.ok)c.put(req,r.clone());return r}))));return}
+  if(u.includes('?turned=1')){e.respondWith(caches.open(C).then(c=>c.match('./')).then(h=>h||fetch(req)).catch(()=>caches.match('./')));return}
   if(fresh(req,u)){ // network first: always the newest app, icons and settings; cache only when offline
     e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(req,cp))}return r}).catch(()=>caches.match(req).then(h=>h||caches.match('index.html'))));return}
   e.respondWith(caches.match(req).then(hit=>{const net=fetch(req).then(r=>{if(r&&(r.ok||r.type==='opaque')){const cp=r.clone();caches.open(C).then(c=>c.put(req,cp))}return r}).catch(()=>hit);return hit||net}))});

@@ -1,0 +1,6 @@
+The letters in this folder are cut-down copies of these fonts, under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL):
+plain.ttf  Cairo        Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
+bold.ttf   Lalezar      Copyright 2015 The Lalezar Project Authors (https://github.com/BornaIz/Lalezar)
+art.ttf    Rakkas       Copyright 2017 The Rakkas Project Authors (https://github.com/zeynepakay/Rakkas)
+soft.ttf   Lemonada     Copyright 2011 The Lemonada Project Authors (https://github.com/Gue3bara/Lemonada)
+kufi.ttf   Reem Kufi    Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi)

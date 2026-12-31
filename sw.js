@@ -1,5 +1,5 @@
-const C='drm-laser-cut-test56';
-const SHELL=['./','index.html','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png','q-quote.js?v=49-c56','ai-tools.js?v=9-c56','help-v2.js?v=2-56','dl2.js?v=1-56','draw.js?v=2-56','tips.js?v=2-56','cut.js?v=1-56','design.js?v=1-56','cone.js?v=1-56','ai-head.webp?v=1'];
+const C='drm-laser-cut-test57';
+const SHELL=['./','index.html','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png','q-quote.js?v=49-c57','ai-tools.js?v=9-c57','help-v2.js?v=2-57','dl2.js?v=1-57','draw.js?v=2-57','tips.js?v=2-57','cut.js?v=1-57','design.js?v=1-57','cone.js?v=1-57','ai-head.webp?v=1'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'reload'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='drm-share'&&k!=='drm-dwg').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const skip=u=>u.includes('script.google')||u.includes('googleusercontent')||u.includes('pdf.worker')||u.includes('drive.google');
